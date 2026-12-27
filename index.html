@@ -195,6 +195,11 @@
       opacity: 0;
     }
 
+    .petal {
+      transform-box: view-box;
+      transform-origin: 250px 250px;
+    }
+
     .outer { transform: scale(.12) rotate(-17deg); }
     .middle { transform: scale(.12) rotate(13deg); }
     .inner { transform: scale(.12) rotate(-22deg); }
@@ -215,6 +220,9 @@
     .opened .heart {
       animation: heart-in 1.1s 2.25s ease forwards,
                  heart-beat 2.8s 3.6s ease-in-out infinite;
+    }
+    .opened .petal {
+      animation: petal-fidget var(--petal-speed) var(--petal-delay) ease-in-out infinite;
     }
 
     .code-window {
@@ -392,6 +400,16 @@
       50% { transform: scale(1.045) rotate(1.8deg); }
     }
 
+    @keyframes petal-fidget {
+      0%, 29%, 100% { transform: rotate(var(--angle)) translate(0, 0); }
+      45% { transform: rotate(calc(var(--angle) + 1.8deg)) translate(0, -1px); }
+      68% { transform: rotate(calc(var(--angle) - 1.2deg)) translate(0, 0); }
+      71% { transform: rotate(calc(var(--angle) - 7deg)) translate(-3px, 1px); }
+      73% { transform: rotate(calc(var(--angle) + 6deg)) translate(2px, -2px); }
+      76% { transform: rotate(calc(var(--angle) - 2deg)) translate(-1px, 0); }
+      79% { transform: rotate(var(--angle)) translate(0, 0); }
+    }
+
     @keyframes heart-beat {
       0%, 100% { transform: scale(1); }
       8% { transform: scale(1.12); }
@@ -524,6 +542,16 @@
     const screen = document.getElementById("screen");
     const code = document.getElementById("code");
     const flowerWrap = document.querySelector(".flower-wrap");
+    document.querySelectorAll(".petal-layer path").forEach((petal, index) => {
+      const transform = petal.getAttribute("transform") || "";
+      const match = transform.match(/rotate\(([-\d.]+)/);
+      const angle = Number(match ? match[1] : 0);
+      petal.classList.add("petal");
+      petal.style.setProperty("--angle", `${angle}deg`);
+      petal.style.setProperty("--petal-delay", `${(index % 7) * 0.13}s`);
+      petal.style.setProperty("--petal-speed", `${2.3 + (index % 5) * 0.32}s`);
+      petal.removeAttribute("transform");
+    });
     const source = [
       "from love import Rose",
       "",
