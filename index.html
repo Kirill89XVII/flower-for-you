@@ -401,13 +401,17 @@
     }
 
     @keyframes petal-fidget {
-      0%, 29%, 100% { transform: rotate(var(--angle)) translate(0, 0); }
-      45% { transform: rotate(calc(var(--angle) + 1.8deg)) translate(0, -1px); }
-      68% { transform: rotate(calc(var(--angle) - 1.2deg)) translate(0, 0); }
-      71% { transform: rotate(calc(var(--angle) - 7deg)) translate(-3px, 1px); }
-      73% { transform: rotate(calc(var(--angle) + 6deg)) translate(2px, -2px); }
-      76% { transform: rotate(calc(var(--angle) - 2deg)) translate(-1px, 0); }
-      79% { transform: rotate(var(--angle)) translate(0, 0); }
+      0%, 25%, 100% { transform: rotate(var(--angle)) translate(0, 0); }
+      42% { transform: rotate(calc(var(--angle) + 3deg)) translate(0, -2px); }
+      59% { transform: rotate(calc(var(--angle) - 2deg)) translate(0, 0); }
+      67% {
+        transform: rotate(calc(var(--angle) - 13deg)) translate(-8px, 4px);
+        animation-timing-function: cubic-bezier(.16, .8, .3, 1);
+      }
+      70% { transform: rotate(calc(var(--angle) + 12deg)) translate(8px, -5px); }
+      74% { transform: rotate(calc(var(--angle) - 6deg)) translate(-4px, 2px); }
+      78% { transform: rotate(calc(var(--angle) + 2deg)) translate(2px, 0); }
+      82% { transform: rotate(var(--angle)) translate(0, 0); }
     }
 
     @keyframes heart-beat {
@@ -438,12 +442,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
+      .opened .flower-wrap { animation-duration: 8s; }
+      .opened .petal { animation-duration: calc(var(--petal-speed) * 1.4); }
+      .opened .sparkle, .opened .glint { animation-duration: 5s; }
+      .opened .heart-fx { animation-duration: 2.8s; }
     }
   </style>
 </head>
